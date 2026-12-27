@@ -3,103 +3,193 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Data Cave — Coming Soon</title>
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: linear-gradient(135deg, #0b1120 0%, #172554 100%);
-      color: #f8fafc;
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 2rem;
-    }
-    .card {
-      max-width: 560px;
-      width: 100%;
-      background: rgba(15, 23, 42, 0.78);
-      border: 1px solid rgba(148, 163, 184, 0.2);
-      border-radius: 16px;
-      padding: 3rem 2.25rem;
-      text-align: center;
-      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
-    }
-    .badge {
-      display: inline-block;
-      background: rgba(56, 189, 248, 0.15);
-      color: #38bdf8;
-      border: 1px solid rgba(56, 189, 248, 0.35);
-      font-size: 0.8rem;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      padding: 0.4rem 0.9rem;
-      border-radius: 999px;
-      margin-bottom: 1.5rem;
-    }
-    h1 {
-      font-size: 2.25rem;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      margin-bottom: 0.75rem;
-    }
-    p {
-      color: #cbd5e1;
-      line-height: 1.65;
-      font-size: 1.05rem;
-      margin-bottom: 2rem;
-    }
-    .date-box {
-      background: rgba(30, 41, 59, 0.9);
-      border: 1px solid rgba(148, 163, 184, 0.18);
-      border-radius: 12px;
-      padding: 1rem;
-      margin-bottom: 2rem;
-    }
-    .date-label {
-      font-size: 0.8rem;
-      color: #94a3b8;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      margin-bottom: 0.25rem;
-    }
-    .date-value {
-      font-size: 1.35rem;
-      font-weight: 700;
-      color: #e2e8f0;
-    }
-    .contact {
-      font-size: 0.95rem;
-      color: #94a3b8;
-    }
-    .contact a {
-      color: #38bdf8;
-      text-decoration: none;
-      font-weight: 500;
-    }
-    .contact a:hover {
-      text-decoration: underline;
-    }
-  </style>
+  <title>Data Cave — Relaunching January 15, 2027</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    // Custom brand design tokens for Data Cave
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brandGreen: '#0F3D2E',
+            brandGreenHover: '#14532D',
+            brandOrange: '#C2410C',
+            brandOrangeDark: '#9A3412',
+            surfaceSubtle: '#F8FAFC',
+            hairline: '#E2E8F0',
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
 </head>
-<body>
-  <main class="card">
-    <div class="badge">Under Construction</div>
-    <h1>data-cave.net</h1>
-    <p>
-      We are currently refreshing our website to serve you better.
-      Our new platform will be live soon.
-    </p>
-    <div class="date-box">
-      <div class="date-label">Expected Launch</div>
-      <div class="date-value">January 15, 2027</div>
+<body class="bg-white text-slate-900 font-sans antialiased min-h-screen flex flex-col selection:bg-brandGreen selection:text-white">
+
+  <!-- (1) Top Bar -->
+  <header class="w-full border-b border-hairline bg-white">
+    <div class="max-w-5xl mx-auto px-6 sm:px-8 h-20 flex items-center justify-between gap-4">
+      <!-- Left: Inline SVG Cave-Arch Mark + Wordmark -->
+      <a href="https://data-cave.net" class="flex items-center gap-3 group focus:outline-none">
+        <svg
+          class="w-9 h-9 shrink-0"
+          viewBox="0 0 40 40"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+          aria-hidden="true"
+        >
+          <rect x="1" y="1" width="38" height="38" rx="8" fill="#F8FAFC" stroke="#0F3D2E" stroke-width="1.5" />
+          <path
+            d="M8.5 30C10 18.2 14.8 11 20 11C25.2 11 30 18.2 31.5 30H25.2C24.3 24.4 22.4 21 20 21C17.6 21 15.7 24.4 14.8 30H8.5Z"
+            fill="#0F3D2E"
+          />
+          <circle cx="20" cy="15.5" r="2.2" fill="#C2410C" />
+        </svg>
+        <span class="text-lg font-extrabold tracking-tight text-brandGreen">
+          DATA CAVE
+        </span>
+      </a>
+
+      <!-- Right: Domain + Status Indicator -->
+      <div class="flex items-center gap-3 sm:gap-5 text-xs sm:text-sm">
+        <span class="hidden sm:inline-block font-mono font-medium text-slate-500">
+          data-cave.net
+        </span>
+        <span class="inline-flex items-center gap-2 font-mono font-medium text-brandOrange bg-surfaceSubtle border border-hairline px-3 py-1.5 rounded-full">
+          <span class="w-2 h-2 rounded-full bg-brandOrange shrink-0" aria-hidden="true"></span>
+          <span>Relaunching Jan 15, 2027</span>
+        </span>
+      </div>
     </div>
-    <div class="contact">
-      Need to reach us? Contact us at
-      <a href="mailto:info@data-cave.net">info@data-cave.net</a>
-    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 flex flex-col justify-center">
+
+    <!-- (2) Left-Aligned Editorial Fintech Hero Block -->
+    <section class="w-full max-w-5xl mx-auto px-6 sm:px-8 py-16 sm:py-24 lg:py-28">
+      <div class="max-w-3xl">
+        <!-- Prominent Eyebrow Badge -->
+        <div class="mb-6">
+          <span class="inline-flex items-center gap-2.5 font-mono text-lg sm:text-xl lg:text-2xl font-extrabold uppercase tracking-[0.12em] text-brandOrange bg-orange-50 border border-brandOrange/30 px-4 py-2 rounded-lg">
+            <span class="w-2.5 h-2.5 rounded-full bg-brandOrange shrink-0" aria-hidden="true"></span>
+            Under Construction
+          </span>
+        </div>
+
+        <!-- Headline -->
+        <h1 class="text-4xl sm:text-5xl lg:text-[3.5rem] font-extrabold tracking-tight text-brandGreen leading-[1.1] mb-6">
+          Enterprise data infrastructure &amp; decision intelligence.
+        </h1>
+
+        <!-- Concise Upgrade Copy -->
+        <p class="text-lg sm:text-xl text-slate-600 leading-relaxed max-w-2xl mb-10">
+          <span class="font-mono text-base sm:text-lg text-slate-800">data-cave.net</span> is undergoing a planned platform upgrade ahead of our
+          <span class="font-semibold text-brandOrangeDark">January 15, 2027</span> relaunch.
+        </p>
+
+        <!-- Call-to-Action Buttons -->
+        <div class="flex flex-wrap items-center gap-4">
+          <a
+            href="https://www.linkedin.com/company/data-cave.net/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center justify-center gap-2.5 bg-brandGreen hover:bg-brandGreenHover text-white font-semibold text-sm sm:text-base px-6 py-3.5 rounded-lg transition-colors duration-150"
+          >
+            <!-- LinkedIn Icon -->
+            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19M18.5 18.5V13.2A3.26 3.26 0 0 0 15.24 9.94C14.39 9.94 13.4 10.46 12.92 11.24V10.13H10.13V18.5H12.92V13.57C12.92 12.8 13.54 12.17 14.31 12.17A1.4 1.4 0 0 1 15.71 13.57V18.5H18.5M6.88 8.56A1.68 1.68 0 0 0 8.56 6.88C8.56 5.95 7.81 5.19 6.88 5.19A1.69 1.69 0 0 0 5.19 6.88C5.19 7.81 5.95 8.56 6.88 8.56M8.27 18.5V10.13H5.5V18.5H8.27Z" />
+            </svg>
+            <span>LinkedIn</span>
+          </a>
+
+          <a
+            href="https://www.youtube.com/@datacavesolutions6073"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center justify-center gap-2.5 bg-white hover:bg-surfaceSubtle text-brandGreen border border-hairline hover:border-brandGreen font-semibold text-sm sm:text-base px-6 py-3.5 rounded-lg transition-colors duration-150"
+          >
+            <!-- YouTube Icon -->
+            <svg class="w-4 h-4 fill-current text-brandOrange" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
+            </svg>
+            <span>YouTube</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- (3) Clean 3-Column Capability Strip with Hairline Dividers -->
+    <section class="w-full border-t border-hairline bg-surfaceSubtle">
+      <div class="max-w-5xl mx-auto px-6 sm:px-8">
+        <div class="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-hairline">
+          <!-- Column 1 -->
+          <div class="py-8 md:py-10 md:pr-8">
+            <h2 class="text-base font-bold text-brandGreen mb-2">
+              Planning &amp; Operations
+            </h2>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Forecasting and daily execution support
+            </p>
+          </div>
+
+          <!-- Column 2 -->
+          <div class="py-8 md:py-10 md:px-8">
+            <h2 class="text-base font-bold text-brandGreen mb-2">
+              Audit &amp; Governance
+            </h2>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Controls, lineage, and reporting discipline
+            </p>
+          </div>
+
+          <!-- Column 3 -->
+          <div class="py-8 md:py-10 md:pl-8">
+            <h2 class="text-base font-bold text-brandGreen mb-2">
+              Commercial &amp; People
+            </h2>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Sales, marketing, and HR analytics
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
   </main>
+
+  <!-- (3) Minimalist Footer Bar -->
+  <footer class="w-full border-t border-hairline bg-white">
+    <div class="max-w-5xl mx-auto px-6 sm:px-8 py-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-sm text-slate-500">
+      <div class="flex flex-wrap items-center gap-x-6 gap-y-2">
+        <span class="font-mono text-xs sm:text-sm">
+          Target go-live: <strong class="font-semibold text-brandOrange">January 15, 2027</strong>
+        </span>
+        <a
+          href="mailto:info@data-cave.net"
+          class="font-medium text-brandGreen hover:text-brandOrange transition-colors duration-150"
+        >
+          info@data-cave.net
+        </a>
+      </div>
+      <div class="text-xs sm:text-sm text-slate-500">
+        &copy; 2026&ndash;2027 Data Cave
+      </div>
+    </div>
+  </footer>
+
 </body>
 </html>
